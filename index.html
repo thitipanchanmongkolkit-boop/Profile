@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My IT Profile</title>
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+
+body{
+    font-family:'Segoe UI',Tahoma,sans-serif;
+    background:linear-gradient(135deg,#0f2027,#203a43,#2c5364);
+    color:#fff;
+    overflow-x:hidden;
+    scroll-behavior:smooth;
+}
+
+/* พื้นหลังลายจุด */
+body::before{
+    content:"";
+    position:fixed;
+    inset:0;
+    background-image:radial-gradient(rgba(0,255,255,.15) 1px,transparent 1px);
+    background-size:40px 40px;
+    animation:moveBg 10s linear infinite;
+    z-index:0;
+}
+
+@keyframes moveBg{
+    from{transform:translateY(0)}
+    to{transform:translateY(40px)}
+}
+
+/* HERO */
+.container{
+    position:relative;
+    z-index:1;
+    min-height:100vh;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:60px 8%;
+}
+
+.hero{
+    width:100%;
+    max-width:1300px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:60px;
+}
+
+.hero-left{flex:1}
+.hero-right{flex:1;display:flex;justify-content:center}
+
+.name{
+    font-size:56px;
+    font-weight:700;
+    letter-spacing:2px;
+    line-height:1.15;
+    background:linear-gradient(90deg,#fff,#00ffff);
+    -webkit-background-clip:text;
+    -webkit-text-fill-color:transparent;
+}
+
+.tagline{
+    margin-top:18px;
+    font-size:18px;
+    opacity:.9;
+    letter-spacing:1px;
+}
+
+.skills{margin-top:22px}
+.skills span{
+    display:inline-block;
+    border:1px solid cyan;
+    padding:6px 12px;
+    margin:6px 8px 0 0;
+    border-radius:20px;
+    font-size:12px;
+    transition:.25s;
+}
+.skills span:hover{
+    background:cyan;
+    color:#000;
+    box-shadow:0 0 12px cyan;
+    transform:translateY(-2px);
+}
+
+.profile-img{
+    width:380px;
+    height:380px;
+    border-radius:50%;
+    object-fit:cover;
+    border:6px solid cyan;
+    box-shadow:0 0 40px cyan;
+    transition:.3s;
+}
+.profile-img:hover{
+    transform:scale(1.05);
+    box-shadow:0 0 60px #00ffff;
+}
+
+/* เมนูมุมขวาบน */
+.menu{
+    position:fixed;
+    top:25px;
+    right:30px;
+    z-index:20;
+}
+
+.profile-btn{
+    width:48px;
+    height:48px;
+    border-radius:50%;
+    border:1px solid cyan;
+    background:rgba(0,0,0,.6);
+    color:cyan;
+    font-size:22px;
+    cursor:pointer;
+    transition:.25s;
+}
+.profile-btn:hover{
+    background:cyan;
+    color:#000;
+    box-shadow:0 0 15px cyan;
+    transform:scale(1.1);
+}
+
+/* POPUP */
+.popup{
+    position:fixed;
+    top:50%;
+    left:50%;
+    transform:translate(-50%,-50%) scale(0);
+    background:#111;
+    color:#00ffff;
+    padding:30px 40px;
+    border-radius:12px;
+    border:2px solid cyan;
+    box-shadow:0 0 25px cyan;
+    z-index:30;
+    text-align:center;
+    transition:.4s ease;
+}
+.popup.show{transform:translate(-50%,-50%) scale(1)}
+.popup button{
+    margin-top:15px;
+    padding:8px 18px;
+    background:cyan;
+    border:none;
+    border-radius:6px;
+    cursor:pointer;
+    font-weight:700;
+}
+
+/* เอฟเฟกต์เฟดด้านบน */
+.fade-top{
+    position:fixed;
+    top:0;left:0;
+    width:100%;
+    height:140px;
+    pointer-events:none;
+    background:linear-gradient(to bottom,rgba(0,0,0,.55),rgba(0,0,0,0));
+    opacity:0;
+    transition:.3s;
+    z-index:15;
+}
+
+/* SECTIONS */
+section{
+    position:relative;
+    z-index:1;
+    min-height:100vh;
+    width:100%;
+    padding:120px 10% 80px;
+    display:flex;
+    flex-direction:column;
+    justify-content:flex-start;
+    background:rgba(0,0,0,.35);
+    border-top:1px solid rgba(0,255,255,.15);
+}
+
+section h2{
+    color:cyan;
+    font-size:34px;
+    margin-bottom:28px;
+    letter-spacing:1px;
+}
+
+section h2::after{
+    content:"";
+    display:block;
+    width:70px;
+    height:3px;
+    margin-top:10px;
+    background:cyan;
+    box-shadow:0 0 10px cyan;
+}
+
+section p{line-height:1.8;max-width:900px}
+
+/* ============================= */
+/* ⭐ ปรับขนาดแต่ละหัวข้อแยกกัน ⭐ */
+/* ============================= */
+
+/* ABOUT */
+#about h2{font-size:80px;}
+#about p{font-size:40px;line-height:2;max-width:1500px;}
+
+/* WORKS */
+#works h2{font-size:80px;}
+#works p{font-size:40px;line-height:2;}
+
+/* CONTACT */
+#contact h2{font-size:80px;}
+#contact p{font-size:40px;line-height:2;}
+
+/* Responsive */
+@media(max-width:900px){
+    .hero{flex-direction:column-reverse;text-align:center}
+    .hero-right{margin-bottom:30px}
+    .name{font-size:42px}
+    .profile-img{width:260px;height:260px}
+
+    #about h2,#works h2,#contact h2{font-size:32px}
+    #about p,#works p,#contact p{font-size:18px}
+}
+</style>
+</head>
+
+<body>
+<div class="fade-top" id="fadeTop"></div>
+
+<div class="popup" id="popup">
+    <h2>เดี๋ยวก่อนนน! 👀</h2>
+    <p>แอบส่องโปรไฟล์เราอยู่ปะเนี่ย 😏</p>
+    <button onclick="closePopup()">โดนจับได้แล้ว</button>
+</div>
+
+<div class="container" id="home">
+    <div class="hero">
+        <div class="hero-left">
+            <div class="name">THITIPAN<br>CHANMONGKOLKIT</div>
+            <div class="tagline">IT Developer • Web Creator • Tech Enthusiast</div>
+            <div class="skills">
+                <span>HTML</span><span>CSS</span><span>JavaScript</span>
+                <span>Python</span>
+            </div>
+        </div>
+        <div class="hero-right">
+            <img src="images/myphoto.jpg" class="profile-img">
+        </div>
+    </div>
+</div>
+
+<section id="about">
+    <h2>About Me</h2>
+    <p>
+        GraduateinDigitalDesignwith a specialization in Game Design and Animation from Rajamangala University of Technology Rattanakosin. Experienced in developing educational game applications using Unity. Skilled in programming, game logic implementation, and digital contentdevelopment.Seeking a Computer Engineering or IT-related position where technical and problem-solving skills can be applied.
+    </br>
+    </br>
+        สวัสดีครับผมเป็นผู้สำเร็จการศึกษาสาขาดิจิทัลเอกออกแบบเกมและแอนิเมชันจากมหาวิทยาลัยเทคโนโลยีราชมงคลรัตนโกสินทร์
+        มีประสบการณ์พัฒนาเกมเพื่อใช้เป็นสื่อการเรียนการสอนโดยใช้โปรแกรม Unity
+        มีทักษะด้านการเขียนโปรแกรมพื้นฐานการออกแบบระบบการทำงานของเกมและการพัฒนาสื่อดิจิทัล
+        ต้องการทำงานในตำแหน่งที่เกี่ยวข้องกับ Computer Engineering หรือ IT
+        เพื่อพัฒนาทักษะด้านเทคโนโลยีและการแก้ปัญหาเชิงเทคนิค
+    </p>
+</section>
+
+<section id="works">
+    <h2>Personal Information</h2>
+    <p>• Name : Thitipan Chanmongkolkit </br> • Nickname : Kong </br> • Birthday : 05 April 2003 </br> • Age : 22 </br>
+    </br> • ชื่อ - สกุล : นาย ฐิติพันธ์ ฉันท์มงคลกิตติ์ <br>• ชื่อเล่น : ก้อง <br>• วัน-เดือน-ปีเกิด : 05 เมษายน 2546</br> • อายุ : 22 ปี </p>
+</section>
+
+<section id="contact">
+    <h2>Contact</h2>
+    <p>Email: thitipan.chanmongkolkit@gmail.com<br>
+        GitHub: github.com/thitipanchanmongkolkit-boop<br>
+        Tel: 088-884-4197</p>
+</section>
+
+<div class="menu">
+    <button class="profile-btn" onclick="scrollToAbout()">👤</button>
+</div>
+
+<script>
+window.onload=()=>setTimeout(()=>popup.classList.add('show'),500)
+function closePopup(){popup.classList.remove('show')}
+function scrollToAbout(){window.scrollTo({top:about.offsetTop-60,behavior:'smooth'})}
+window.addEventListener('scroll',()=>{let v=scrollY/300;if(v>1)v=1;fadeTop.style.opacity=v})
+</script>
+</body>
+</html>
